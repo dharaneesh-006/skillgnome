@@ -214,7 +214,7 @@ class Assessor:
         Create a mini-quiz to test a student's understanding of the skill: "{skill_name}".
         Context: {context_desc}
         
-        Generate 3 multiple-choice questions.
+        Generate 5 to 10 multiple-choice questions.
         
         Output a JSON list of objects, each with:
           - "question": The question text.
