@@ -50,16 +50,30 @@ def render_graph(graph_data: Dict[str, Any]):
         ))
 
     config = Config(
-        width=800,
-        height=600,
-        directed=True, 
-        physics=True, 
-        hierarchical=True, # Good for DAGs
-        # hierarchical options
-        sortMethod="directed"
+        width="100%",
+        height=450, # Try integer height
+        directed=True,
+        groups={}, 
+        physics={
+            "barnesHut": {
+                "gravitationalConstant": -4000,
+                "centralGravity": 0.3,
+                "springLength": 250,
+                "springConstant": 0.04,
+                "damping": 0.09,
+                "avoidOverlap": 0.2
+            },
+            "minVelocity": 0.75
+        },
+        hierarchical=False,
+        interaction={"navigationButtons": True} 
     )
 
-    return agraph(nodes=nodes, edges=edges, config=config)
+    # Revert to Streamlit Native Container for stability
+    with st.container(border=True):
+        return_value = agraph(nodes=nodes, edges=edges, config=config)
+    
+    return return_value
 
 def render_quiz(quiz_data: List[Dict[str, Any]], skill_name: str):
     """

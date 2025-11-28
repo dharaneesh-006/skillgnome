@@ -9,11 +9,16 @@ class SkillGraph:
     def __init__(self):
         self.graph = nx.DiGraph()
 
-    def add_skill(self, skill_name: str, description: str = "", resources: List[str] = None):
+    @property
+    def nodes(self):
+        """Exposes the graph nodes view."""
+        return self.graph.nodes
+
+    def add_skill(self, skill_name: str, description: str = "", resources: List[str] = None, **kwargs):
         """Adds a skill node to the graph."""
         if resources is None:
             resources = []
-        self.graph.add_node(skill_name, description=description, resources=resources, status="pending")
+        self.graph.add_node(skill_name, description=description, resources=resources, status="pending", **kwargs)
 
     def add_dependency(self, from_skill: str, to_skill: str, reason: str = ""):
         """
@@ -33,7 +38,15 @@ class SkillGraph:
         """
         self.graph.clear()
         for node in data.get("nodes", []):
-            self.add_skill(node["id"], node.get("desc", ""), node.get("resources", []))
+            # Extract known fields
+            skill_id = node["id"]
+            desc = node.get("desc", "")
+            resources = node.get("resources", [])
+            
+            # Collect remaining fields (like key_concepts, interview_focus)
+            extra_data = {k: v for k, v in node.items() if k not in ["id", "desc", "resources"]}
+            
+            self.add_skill(skill_id, desc, resources, **extra_data)
         
         for edge in data.get("edges", []):
             self.add_dependency(edge["source"], edge["target"], edge.get("reason", ""))

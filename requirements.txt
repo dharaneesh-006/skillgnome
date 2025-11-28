@@ -2,5 +2,9 @@ streamlit
 networkx
 google-generativeai
 streamlit-agraph
+fpdf
+streamlit-mic-recorder
+pypdf
 pandas
 plotly
+ddgs

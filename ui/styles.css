@@ -22,22 +22,19 @@ body {
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.skill-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-    border-color: #7c4dff;
-}
-
 /* Headers */
-h1, h2, h3 {
+h1,
+h2,
+h3 {
     font-weight: 700;
     background: linear-gradient(90deg, #7c4dff, #18ffff);
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
 /* Buttons */
-.stButton > button {
+.stButton>button {
     background: linear-gradient(90deg, #7c4dff, #651fff);
     color: white;
     border: none;
@@ -47,13 +44,79 @@ h1, h2, h3 {
     transition: all 0.3s ease;
 }
 
-.stButton > button:hover {
+.stButton>button:hover {
     box-shadow: 0 0 15px rgba(124, 77, 255, 0.5);
     transform: scale(1.02);
 }
 
 /* Progress Bar */
-.stProgress > div > div > div > div {
+.stProgress>div>div>div>div {
+    background: linear-gradient(90deg, #18ffff, #7c4dff);
+}
+
+/* Custom Classes for Streamlit Markdown */
+.highlight-text {
+    color: #18ffff;
+    font-weight: bold;
+}
+
+.error-text {
+    color: #ff5252;
+}
+
+/* Global Styles */
+body {
+    background-color: #0e1117;
+    color: #fafafa;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Sidebar Styling */
+[data-testid="stSidebar"] {
+    background-color: #161b22;
+    border-right: 1px solid #30363d;
+}
+
+/* Card Styling */
+.skill-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Headers */
+h1,
+h2,
+h3 {
+    font-weight: 700;
+    background: linear-gradient(90deg, #7c4dff, #18ffff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Buttons */
+.stButton>button {
+    background: linear-gradient(90deg, #7c4dff, #651fff);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.stButton>button:hover {
+    box-shadow: 0 0 15px rgba(124, 77, 255, 0.5);
+    transform: scale(1.02);
+}
+
+/* Progress Bar */
+.stProgress>div>div>div>div {
     background: linear-gradient(90deg, #18ffff, #7c4dff);
 }
 
@@ -69,4 +132,249 @@ h1, h2, h3 {
 
 .success-text {
     color: #69f0ae;
+}
+
+/* Graph Navigation Buttons (Crystal/Glassmorphism) */
+/* Graph Navigation Buttons (Crystal/Glassmorphism) */
+/* We target the class directly and use !important to override inline styles or library defaults */
+.vis-button,
+div.vis-network div.vis-navigation div.vis-button {
+    background-color: transparent !important;
+    background-image: none !important;
+    /* Remove default sprites if they are causing color */
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    border-radius: 50% !important;
+    /* Make them circular */
+    box-shadow: none !important;
+    color: white !important;
+
+    /* Use a filter to handle the icons if they are background images */
+    /* Grayscale removes color, brightness increases visibility against dark background */
+    filter: grayscale(100%) brightness(200%) contrast(1.2) !important;
+
+    /* Ensure size is consistent */
+    width: 30px !important;
+    height: 30px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+/* Hover state */
+.vis-button:hover,
+div.vis-network div.vis-navigation div.vis-button:hover {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    border-color: rgba(255, 255, 255, 0.8) !important;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.3) !important;
+    transform: scale(1.1);
+    cursor: pointer;
+}
+
+/* Since we removed background-image, we might need to rely on the library's icons
+/* Global Styles */
+body {
+    background-color: #0e1117;
+    color: #fafafa;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Sidebar Styling */
+[data-testid="stSidebar"] {
+    background-color: #161b22;
+    border-right: 1px solid #30363d;
+}
+
+/* Card Styling */
+.skill-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Headers */
+h1,
+h2,
+h3 {
+    font-weight: 700;
+    background: linear-gradient(90deg, #7c4dff, #18ffff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Buttons */
+.stButton>button {
+    background: linear-gradient(90deg, #7c4dff, #651fff);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.stButton>button:hover {
+    box-shadow: 0 0 15px rgba(124, 77, 255, 0.5);
+    transform: scale(1.02);
+}
+
+/* Progress Bar */
+.stProgress>div>div>div>div {
+    background: linear-gradient(90deg, #18ffff, #7c4dff);
+}
+
+/* Custom Classes for Streamlit Markdown */
+.highlight-text {
+    color: #18ffff;
+    font-weight: bold;
+}
+
+.error-text {
+    color: #ff5252;
+}
+
+/* Global Styles */
+body {
+    background-color: #0e1117;
+    color: #fafafa;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Sidebar Styling */
+[data-testid="stSidebar"] {
+    background-color: #161b22;
+    border-right: 1px solid #30363d;
+}
+
+/* Card Styling */
+.skill-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Headers */
+h1,
+h2,
+h3 {
+    font-weight: 700;
+    background: linear-gradient(90deg, #7c4dff, #18ffff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Buttons */
+.stButton>button {
+    background: linear-gradient(90deg, #7c4dff, #651fff);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.stButton>button:hover {
+    box-shadow: 0 0 15px rgba(124, 77, 255, 0.5);
+    transform: scale(1.02);
+}
+
+/* Progress Bar */
+.stProgress>div>div>div>div {
+    background: linear-gradient(90deg, #18ffff, #7c4dff);
+}
+
+/* Custom Classes for Streamlit Markdown */
+.highlight-text {
+    color: #18ffff;
+    font-weight: bold;
+}
+
+.error-text {
+    color: #ff5252;
+}
+
+.success-text {
+    color: #69f0ae;
+}
+
+/* Graph Navigation Buttons (Crystal/Glassmorphism) */
+/* Graph Navigation Buttons (Crystal/Glassmorphism) */
+/* We target the class directly and use !important to override inline styles or library defaults */
+.vis-button,
+div.vis-network div.vis-navigation div.vis-button {
+    background-color: transparent !important;
+    background-image: none !important;
+    /* Remove default sprites if they are causing color */
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    border-radius: 50% !important;
+    /* Make them circular */
+    box-shadow: none !important;
+    color: white !important;
+
+    /* Use a filter to handle the icons if they are background images */
+    /* Grayscale removes color, brightness increases visibility against dark background */
+    filter: grayscale(100%) brightness(200%) contrast(1.2) !important;
+
+    /* Ensure size is consistent */
+    width: 30px !important;
+    height: 30px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+/* Hover state */
+.vis-button:hover,
+div.vis-network div.vis-navigation div.vis-button:hover {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    border-color: rgba(255, 255, 255, 0.8) !important;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.3) !important;
+    transform: scale(1.1);
+    cursor: pointer;
+}
+
+/* Since we removed background-image, we might need to rely on the library's icons
+   OR if the library uses background-position on a sprite, removing background-image will hide icons.
+
+   If the green comes from the sprite itself, we MUST keep background-image but filter it.
+   Let's try keeping background-image but using grayscale.
+*/
+
+.vis-button,
+div.vis-network div.vis-navigation div.vis-button {
+    background-color: transparent !important;
+    /* Do NOT remove background-image if it contains the icon sprite */
+    /* background-image: none !important; */
+
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    border-radius: 50% !important;
+    /* Make them circular */
+    box-shadow: none !important;
+
+    /* Force icons to be white using a strong filter */
+    /* grayscale(100%) removes color */
+    /* brightness(1000%) pushes everything to white */
+    filter: grayscale(100%) brightness(1000%) !important;
+
+    /* Ensure size is consistent */
+    width: 30px !important;
+    height: 30px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+/* Fix position if needed */
+div.vis-network div.vis-navigation {
+    z-index: 1000;
 }
